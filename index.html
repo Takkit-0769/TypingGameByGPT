@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方块飞车 · 打字训练场</title>
+<style>
+:root{--ink:#242d29;--edge:#303932;--paper:#fffef8;--yellow:#ffda43;--green:#88cb69}
+*{box-sizing:border-box}body{margin:0;background-color:#f4f4e9;background-image:linear-gradient(#d6dec844 1px,transparent 1px),linear-gradient(90deg,#d6dec844 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #157cac;outline-offset:3px}button:active:not(:disabled){transform:translateY(2px)}button:disabled{cursor:default}header{background:#202c28;border-bottom:4px solid #43533b;color:white}.bar,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(18px,4.4vw,66px)}.bar{height:72px;display:flex;align-items:center;gap:13px}.brand{font-weight:1000;font-size:25px;letter-spacing:2px}.brand small{display:block;letter-spacing:2px;font:700 10px monospace;color:#f6d65c}.tools{margin-left:auto;display:flex;gap:11px}.tool{background:#34413a;color:#f3f5e8;border:1px solid #677367;padding:8px 13px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.sprite{image-rendering:pixelated;vertical-align:middle}.heading{display:flex;align-items:center;gap:14px;margin:29px 0 19px}h1{font-size:clamp(26px,3vw,38px);margin:0;font-weight:950;letter-spacing:1px}.tag{font:700 12px monospace;letter-spacing:1px;border:1px solid #a7b995;background:#e3efd7;padding:5px 8px;color:#455a3a}.layout{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(245px,1fr);gap:20px;align-items:start}.stack{display:grid;gap:18px}.box{border:3px solid var(--edge);box-shadow:4px 4px #354231;background:var(--paper)}.scene{position:relative;overflow:hidden;background:#83d3f6}.scene>canvas{display:block;width:100%;aspect-ratio:2.52;image-rendering:pixelated}.track,.lap{position:absolute;top:13px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}.track{left:14px;background:#23342dec;color:white;padding:7px 10px}.lap{right:14px;background:#fffcedee;border:2px solid #354236;padding:4px 8px;font-family:monospace}.progress{background:#28342e;color:white;display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:13px;font-weight:700}.rail{height:12px;flex:1;background:#46544a;border:1px solid #17251c;overflow:hidden}.fill{height:100%;background:#a7d863;width:0%;transition:width .18s}.num{font-family:"Courier New",monospace;font-weight:900}.card{padding:18px 20px}.cardHead,h2{display:flex;align-items:center;gap:9px}h2{font-size:18px;font-weight:900;margin:0}.count{margin-left:auto;color:#667061;font:700 13px monospace}.typeZone{text-align:center;background:#f2f2e6;border:2px dashed #c6cab7;margin:15px 0 13px;padding:17px 4px 12px}.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.key{font:900 clamp(23px,2.8vw,39px)/1 "Courier New",monospace;padding:7px 0;width:1.24em;background:#fffef7;border:2px solid #838b79;box-shadow:0 3px #a7ae9c}.key.current{background:var(--yellow);border-color:#3b4230;box-shadow:0 3px #687042}.key.good{background:#c8e5af;color:#497633}.key.err{background:#ffa08d}.hint{font-size:13px;color:#626a58;margin:12px 0 0}.actions{display:flex;align-items:center;gap:12px}.play,.secondary,.modal button{border:2px solid var(--edge);box-shadow:2px 3px var(--edge);font-weight:850;padding:9px 14px}.play{background:var(--yellow);min-width:132px}.secondary,.modal button{background:#f7f7ed}.shortcut{font-size:12px;color:#747b6b;margin-left:auto}.sideHead{background:#e8eddb;border-bottom:2px solid var(--edge);padding:12px 15px}.metrics{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px 9px;background:#f1f2e7;border:1px solid #d6dbcb}.metric label{display:flex;align-items:center;gap:6px;color:#555f50;font-size:13px;font-weight:700}.value{font:bold 26px/1.25 "Courier New",monospace;margin-top:5px}.value small{font:600 11px system-ui;color:#626d5d;margin-left:4px}.levels{display:grid;gap:9px;padding:13px}.level{text-align:left;background:#f8f8ef;border:2px solid #c4cbb8;display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:54px}.level.active{background:#edf6d9;border-color:#617e42}.level b,.level small{display:block}.level b{font-size:15px}.level small{font-size:12px;color:#66705d;margin-top:2px}.radio{margin-left:auto;width:13px;height:13px;border:2px solid #a5ad98}.active .radio{background:#708e4b;box-shadow:inset 0 0 0 2px #edf6d9;border-color:#617e42}footer{font:700 11px monospace;letter-spacing:1px;color:#73806d;margin-block:27px;display:flex;gap:12px;align-items:center}footer:after{content:"";height:2px;background:#cbd2bf;flex:1}dialog{border:3px solid var(--edge);box-shadow:5px 5px var(--edge);background:var(--paper);color:var(--ink);width:min(400px,90vw);padding:24px}dialog::backdrop{background:#15251eb0}.modal p{line-height:1.8}.modal button{background:var(--yellow)}.tinyInput{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}.status{font-size:13px;color:#59664b}@media(max-width:840px){.layout{grid-template-columns:minmax(0,1fr) 235px;gap:13px}.card{padding:13px}.shortcut{display:none}.bar,main,footer{padding-inline:17px}}@media(max-width:680px){.layout{grid-template-columns:1fr}.bar{height:62px}.brand{font-size:20px}.tool{padding:8px}.tool span{display:none}.heading{margin:18px 0 13px}.stack{gap:13px}.scene>canvas{aspect-ratio:2.05}.levels{gap:6px}.typeZone{padding-block:14px}.key{font-size:26px}.letters{gap:4px}.track,.lap{top:7px;font-size:11px}.track{left:7px}.lap{right:7px}.progress{padding:10px}.actions{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="bar"><canvas class="sprite" data-icon="car" width="48" height="40"></canvas><div class="brand">方块飞车<small>BLOCK RACER</small></div><div class="tools"><button class="tool" id="sound" aria-label="音效开关"><canvas class="sprite" data-icon="sound" width="19" height="19"></canvas><span>音效开</span></button><button class="tool" id="help" aria-label="玩法说明"><b>?</b><span>玩法说明</span></button></div></div></header>
+<main><div class="heading"><canvas class="sprite" data-icon="flag" width="36" height="36"></canvas><h1>打字训练场</h1><span class="tag">单人练习</span></div>
+<div class="layout"><section class="stack"><div class="box"><div class="scene"><canvas id="world" width="720" height="286" aria-label="像素森林公路上的橙色赛车"></canvas><div class="track"><canvas data-icon="grass" class="sprite" width="21" height="21"></canvas>森林公路</div><div class="lap"><canvas data-icon="flag" class="sprite" width="16" height="16"></canvas><span id="meters">0 / 1000 m</span></div></div><div class="progress">赛道进度<div class="rail"><div class="fill" id="fill"></div></div><span class="num" id="percent">0%</span></div></div>
+<div class="box card"><div class="cardHead"><h2><canvas data-icon="keyboard" class="sprite" width="25" height="22"></canvas>打字加速区</h2><span class="count" id="counter"></span></div><div class="typeZone" id="zone"><input id="typing" class="tinyInput" aria-label="输入目标字母" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="letters" id="letters"></div><p class="hint" id="hint"></p></div><div class="actions"><button class="play" id="play">▶ 开始比赛</button><button class="secondary" id="reset">↻ 重置</button><span class="shortcut">空格键 开始 / 暂停</span></div></div></section>
+<aside class="stack"><div class="box"><h2 class="sideHead"><canvas data-icon="gauge" class="sprite" width="23" height="23"></canvas>赛车仪表盘</h2><div class="metrics" id="metrics"></div></div><div class="box"><h2 class="sideHead"><canvas data-icon="sliders" class="sprite" width="23" height="23"></canvas>难度选择</h2><div class="levels" id="levels"></div></div></aside></div></main>
+<footer><canvas data-icon="car" class="sprite" width="24" height="19"></canvas>BLOCK RACER · 方块飞车</footer>
+<dialog class="modal" id="modal"><h2 id="dialogTitle"></h2><p id="dialogBody"></p><button id="closeModal">知道了</button></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const icons={
+car:['    00000000','   0555555550','  054444444450',' 05522222222550','0333333333333330','0332333333332330','0110000000000110',' 110        011'],
+flag:[' 000000000000',' 022002200220',' 022002200220',' 000220022000',' 000220022000',' 022002200220',' 022002200220',' 000000000000',' 00',' 00',' 00',' 00'],
+grass:['    666666','  6677767766','66776777677766','67777777776688',' 6887766688888',' 9986888899898',' 9999888988998',' 9aa9988999988','   9aa998988','     9aa98'],
+keyboard:['0000000000000','0222222222220','0202020202020','0222222222220','0202020202020','0220000000220','0000000000000'],
+sliders:['  00    00','  00    00',' 0000   00',' 0660   00',' 0000  0000','  00   0330','  00   0000','  00    00'],
+gauge:['   00000','  0666660',' 066667660','06666606660','06666066660','06660066660','00000000000'],
+sound:['    00   0','   020    0','000220 0  0','022220  0  0','022220  0  0','000220 0  0','   020    0','    00   0'],
+stone:['     bbbbb','   bbb22bbbb',' bb22bbbb2bbbb','0bbbbbbbbbcccc',' 0bbbbbbcccccc',' 0ccbbccccbbcc',' 0cccccbbccccc','   0cccccccc','     0cccc'],
+gem:['     ddddd','   dd44dd44d',' dd44ddddddddd','0dddd44ddddeee',' 0dddddddeeeee',' 0eeddeee44eee',' 0eeeee44eeeee','   0eeeeeeee','     0eeee'],
+clock:['   0000','  022220',' 02220220',' 02220020',' 02222220','  022220','   0000'],
+bolt:['    5555','   5555','  5555',' 55555555','    5555','   555','  55'],
+target:['   33333','  3222223',' 322333223',' 323223323',' 323333323',' 322333223','  3222223','   33333'],
+fire:['    3','    33','   3533','  335533',' 33555533',' 35525553','  355553','   3333']};
+const palette={'0':'#29342d','1':'#141c1a','2':'#fcf9df','3':'#ee673c','4':'#86e1eb','5':'#ffcd43','6':'#66ad46','7':'#a2cf58','8':'#705139','9':'#ac794b','a':'#c9935d','b':'#a5afa6','c':'#737f79','d':'#42cbca','e':'#228e96'};
+function paintIcons(){document.querySelectorAll('[data-icon]').forEach(c=>{const rows=icons[c.dataset.icon],w=Math.max(...rows.map(r=>r.length));const sw=c.width,sh=c.height;c.style.width=sw+'px';c.style.height=sh+'px';c.width=w;c.height=rows.length;const g=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(palette[v]){g.fillStyle=palette[v];g.fillRect(x,y,1,1)}}))})}
+const difficulties=[
+['grass','新手车手','基础键位 · 字母组合',['asdf','jkl','fjfj','slsl','dkdk','asdf','jklj','ask','lad','flask']],
+['stone','进阶车手','单词练习 · 常见词汇',['tree','green','stone','river','apple','grass','road','light','cloud','block']],
+['gem','极速车手','大小写练习 · 进阶词汇',['Forest','Mountain','Speedway','Treasure','Sunlight','RaceTrack','Keyboard','Adventure','Explorer','FinishLine']]];
+$('levels').innerHTML=difficulties.map(([icon,name,desc],i)=>'<button class="level" data-level="'+i+'"><canvas class="sprite" data-icon="'+icon+'" width="35" height="33"></canvas><span><b>'+name+'</b><small>'+desc+'</small></span><i class="radio"></i></button>').join('');
+$('metrics').innerHTML=[['bolt','打字速度','speed','字/分'],['target','准确率','accuracy','%'],['fire','连续命中','combo','次'],['clock','比赛用时','time','']].map(([icon,name,id,unit])=>'<div class="metric"><label><canvas class="sprite" data-icon="'+icon+'" width="16" height="16"></canvas>'+name+'</label><div class="value"><span id="'+id+'"></span><small>'+unit+'</small></div></div>').join('');
+paintIcons();
+const ctx=$('world').getContext('2d');
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
+function poly(points,col){ctx.fillStyle=col;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(Math.round(x),Math.round(y)):ctx.moveTo(Math.round(x),Math.round(y)));ctx.closePath();ctx.fill()}
+const horizon=82,focus=258;
+function project(x,y,z){return [360+x*focus/z,horizon+(3.15-y)*focus/z]}
+function tile(x1,z1,x2,z2,y,color){poly([project(x1,y,z1),project(x2,y,z1),project(x2,y,z2),project(x1,y,z2)],color)}
+function box(x,y,z,w,h,d,t,f,s){const a=x-w/2,b=x+w/2,n=z-d/2,k=z+d/2;const p=(xx,yy,zz)=>project(xx,yy,zz);
+if(a>0)poly([p(a,y,n),p(a,y,k),p(a,y+h,k),p(a,y+h,n)],s);
+if(b<0)poly([p(b,y,k),p(b,y,n),p(b,y+h,n),p(b,y+h,k)],s);
+poly([p(a,y,n),p(b,y,n),p(b,y+h,n),p(a,y+h,n)],f);tile(a,n,b,k,y+h,t)}
+function rand(i){const v=Math.sin(i*38.271+1.2)*6245.463;return v-Math.floor(v)}
+function tree(x,z,id){const h=3+rand(id)*1.5;box(x,0,z,.65,h,.72,'#a27d45','#845a34','#594731');
+const pine=id%4===0;for(let j=0;j<3;j++){const w=(pine?3.3:3.75)-j*(pine?1:.65);box(x+(j===1?.14:0),h-1.65+j*.87,z,w,1.33,w*.76,j===2?'#96cc50':'#78b642',j===0?'#429143':'#58a444','#347c3c');
+for(let m=0;m<4;m++){let xx=x-w*.43+rand(id*17+j*5+m)*w*.74;let yy=h-1.57+j*.87+rand(id*8+m)*.8;const p=project(xx,yy,z-w*.38-.01);rect(p[0],p[1],.25*focus/z,.14*focus/z,m%2?'#66ad42':'#488e3c')}}}
+function cloud(x,y,s){rect(x,y+7*s,51*s,7*s,'#c0e9ed');rect(x+3*s,y+4*s,45*s,7*s,'#fbffed');rect(x+10*s,y,16*s,10*s,'#fbffed');rect(x+24*s,y+2*s,12*s,8*s,'#fbffed')}
+let camera=0,targetCamera=0;
+function draw(){rect(0,0,720,286,'#85cff1');cloud(32,20,1.12);cloud(201,15,.82);cloud(395,30,.86);cloud(565,10,1.28);cloud(680,43,.75);
+for(let layer=0;layer<2;layer++)for(let i=0;i<62;i++){const x=i*12,h=Math.round((Math.sin(i*.24+layer*2)*9+Math.cos(i*.57)*6+rand(Math.floor(i/3)+layer)*6+(layer?16:35))/5)*5;rect(x,87-h,12,55,layer?'#77bda3':'#a1ccd0')}
+rect(0,horizon+2,720,204,'#83b943');poly([[353,horizon],[367,horizon],[710,286],[10,286]],'#687675');
+const shift=camera%4,base=Math.floor(camera/4);
+for(let i=49;i>=0;i--){let far=4.1+i*4-shift,near=Math.max(1,far-4);if(far<=1)continue;const id=i+base,shade=id%2===0;
+tile(-4.8,near,4.8,far,.01,shade?'#677376':'#697579');
+for(const side of [-1,1]){tile(side*4.8,near,side*5.32,far,.015,shade?'#fff3d8':'#e3694e');
+for(let k=0;k<10;k++){const xx=side*(5.32+k*2.7);tile(xx,near,xx+side*2.7,far,0,['#8ec74c','#8ac14a','#94c84f','#85bf49'][Math.floor(rand(id*3+k*7+side)*4)]);const x=xx+side*rand(id+k)*2;tile(x,near+.3,x+.24,Math.min(far,near+.6),.02,'#add357')}
+}if(shade){for(const x of [-1.62,1.62])tile(x-.074,near+.35,x+.074,far-.35,.03,'#f4efce')}
+if(i>0&&far>4){for(const s of [-1,1]){let n=id+(s<0?22:0);if(n%3!==1)tree(s*(8.4+rand(n)*10),far,n);if(n%3===0)tree(s*(6.9+rand(n+1)*1.4),far-.2,n+2);if(n%4===0){box(s*5.65,0,far,.23,.9,.28,'#ededcf','#faf1d6','#babda6');box(s*5.65,.54,far,.24,.17,.29,'#57605a','#e47246','#cb653e')}if(n%3===1){let x=s*6.35;box(x,0,far,.09,.3,.09,'#66aa43','#458740','#427641');box(x,.3,far,.24,.15,.18,'#ffda50','#ffb653','#dd9248')}}}}
+const bob=state==='running'&&Math.abs(targetCamera-camera)>.1?Math.sin(camera*1.6)*.015:0;
+const car=(x,y,z,w,h,d,t,f,s)=>box(x,y+bob,z,w,h,d,t,f,s);
+tile(-1.22,4.15,1.22,6.5,.025,'#4e595b');
+for(const x of [-.88,.88]){car(x,.08,6.12,.42,.57,.68,'#43494a','#242b2b','#343a39');car(x,.07,4.62,.48,.6,.75,'#43494a','#222827','#333b37')}
+car(0,.31,5.42,1.98,.48,2.3,'#ff9b34','#d14c24','#dc6423');car(0,.7,5.45,1.96,.19,2.08,'#ffa734','#f57c29','#d96320');
+car(0,.88,5.74,1.48,.47,.94,'#ffc049','#dd6e22','#f58827');car(0,.95,5.24,1.3,.32,.05,'#b5ebec','#438797','#356679');car(-.23,1.11,5.20,.51,.075,.025,'#a6e3e7','#84ccdb','#84ccdb');
+car(0,1.34,5.72,1.53,.075,1.02,'#ffb739','#ff962b','#d97123');
+for(const x of [-.26,.26]){tile(x-.09,5.21,x+.09,6.2,1.42+bob,'#fff0b0');tile(x-.09,4.43,x+.09,5.17,.901+bob,'#ffe6a7')}
+car(0,.27,4.22,2.06,.14,.19,'#525e5d','#333c3d','#242c2b');
+for(const x of [-.7,.7]){car(x,.56,4.25,.43,.17,.1,'#ffae6f','#ff4a34','#b73c20');car(x,.85,4.65,.12,.18,.14,'#343c39','#38423f','#29322e')}
+car(0,1,4.62,2.19,.105,.3,'#484c45','#2a312f','#333a34');car(0,.47,4.24,.48,.13,.08,'#f4e4a2','#fff0b0','#d8cfa0');
+}
+let level=0,state='ready',word=0,pos=0,hits=0,tries=0,combo=0,elapsed=0,since=0,sound=true,error=false,sequence=[],soundCtx,errTimer;
+const now=()=>performance.now(),spent=()=>elapsed+(state==='running'?now()-since:0);
+function beep(freq,duration){if(!sound)return;try{soundCtx??=new (window.AudioContext||window.webkitAudioContext)();const osc=soundCtx.createOscillator(),gain=soundCtx.createGain();osc.type='square';osc.frequency.value=freq;gain.gain.setValueAtTime(.023,soundCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+duration);osc.connect(gain).connect(soundCtx.destination);osc.start();osc.stop(soundCtx.currentTime+duration)}catch{}}
+function reset(){clearTimeout(errTimer);state='ready';word=pos=hits=tries=combo=elapsed=camera=targetCamera=0;error=false;sequence=[...difficulties[level][3]];for(let i=sequence.length-1;i>1;i--){const j=1+Math.floor(Math.random()*i);[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}render();draw()}
+function stats(){const ms=spent(),sec=Math.floor(ms/1000);$('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('accuracy').textContent=tries?Math.round(hits*100/tries):100;$('combo').textContent=combo;$('speed').textContent=ms>=1000?Math.round(hits*60000/ms):0}
+function render(){const done=state==='finished',str=sequence[Math.min(word,9)],metres=done?1000:Math.floor((word+pos/str.length)*100);
+$('letters').innerHTML=[...str].map((c,i)=>'<span class="key '+(done||i<pos?'good':i===pos?'current '+(error?'err':''):'')+'">'+c+'</span>').join('');
+$('counter').textContent='词组 '+String(Math.min(10,word+1)).padStart(2,'0')+' / 10';
+$('hint').textContent=({ready:'准备就绪！开始后，依次敲击上方字母键。',paused:'比赛已暂停，继续后从当前字母出发。',running:error?'再试一次，敲击高亮的字母键。':level===2?'注意大小写，按住 Shift 输入大写字母。':'跟随高亮字母，每次命中都会向前加速。',finished:'冲线成功！再跑一场，挑战自己的速度。'})[state];
+$('play').textContent=({ready:'▶ 开始比赛',running:'Ⅱ 暂停比赛',paused:'▶ 继续比赛',finished:'▶ 再来一场'})[state];
+$('meters').textContent=metres+' / 1000 m';$('percent').textContent=Math.floor(metres/10)+'%';$('fill').style.width=metres/10+'%';document.querySelectorAll('.level').forEach((b,i)=>{b.classList.toggle('active',i===level);b.setAttribute('aria-pressed',i===level);b.disabled=state==='running'||state==='paused'});stats()}
+function pause(){if(state==='running'){elapsed=spent();state='paused';render()}}
+function play(){if(state==='running'){pause();return}if(state==='finished')reset();state='running';since=now();beep(440,.09);render();$('typing').focus({preventScroll:true})}
+function modal(title,body,close){$('dialogTitle').textContent=title;$('dialogBody').textContent=body;$('closeModal').textContent=close;$('modal').showModal()}
+function typeChar(c){if(state!=='running')return;const str=sequence[word];tries++;if(c===str[pos]){pos++;hits++;combo++;targetCamera+=3;error=false;beep(pos===str.length?720:460,.045);if(pos===str.length){word++;pos=0}if(word===10){elapsed=spent();state='finished';render();modal('🏁 冲线成功！','你完成了森林公路的 1000 米挑战！用时 '+$('time').textContent+'，准确率 '+$('accuracy').textContent+'%，打字速度 '+$('speed').textContent+' 字/分。','查看赛道');return}}else{combo=0;error=true;beep(150,.08);clearTimeout(errTimer);errTimer=setTimeout(()=>{error=false;render()},420)}render()}
+$('play').onclick=play;$('reset').onclick=reset;$('levels').onclick=e=>{const b=e.target.closest('.level');if(b&&!b.disabled){level=Number(b.dataset.level);reset()}};
+$('sound').onclick=()=>{sound=!sound;$('sound').querySelector('span').textContent=sound?'音效开':'音效关';$('sound').setAttribute('aria-pressed',sound);$('sound').style.opacity=sound?'1':'.65';if(sound)beep(500,.08)};
+$('help').onclick=()=>{pause();modal('玩法说明','选择难度后开始比赛。切换到英文输入法，按顺序敲击黄色方块里的字母，每完成一组前进 100 米。输错可以立即重试。空格键暂停或继续，完成十组即可冲线。','知道了')};$('closeModal').onclick=()=>$('modal').close();
+$('zone').onclick=()=>{if(state==='running')$('typing').focus()};
+document.addEventListener('keydown',e=>{if($('modal').open||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;if(e.code==='Space'){if(e.target.closest('button')&&e.target!==$('play'))return;e.preventDefault();if(!e.repeat)play();return}if(state==='running'&&e.key.length===1){e.preventDefault();if(!e.repeat)typeChar(e.key)}});
+$('typing').oninput=e=>{if(e.isComposing)return;const v=e.target.value;e.target.value='';if(v.length===1)typeChar(v)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+reset();let last=0;function animate(t){if(t-last>=32){last=t;if(state==='running'&&targetCamera-camera>.01){camera+=(targetCamera-camera)*.12;draw()}if(state==='running')stats()}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+</script></body></html>
