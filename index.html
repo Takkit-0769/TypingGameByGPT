@@ -6,12 +6,26 @@
 <style>
 :root{--ink:#242d29;--edge:#303932;--paper:#fffef8;--yellow:#ffda43;--green:#88cb69}
 *{box-sizing:border-box}body{margin:0;background-color:#f4f4e9;background-image:linear-gradient(#d6dec844 1px,transparent 1px),linear-gradient(90deg,#d6dec844 1px,transparent 1px);background-size:20px 20px;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #157cac;outline-offset:3px}button:active:not(:disabled){transform:translateY(2px)}button:disabled{cursor:default}header{background:#202c28;border-bottom:4px solid #43533b;color:white}.bar,main,footer{max-width:1320px;margin:auto;padding-inline:clamp(18px,4.4vw,66px)}.bar{height:72px;display:flex;align-items:center;gap:13px}.brand{font-weight:1000;font-size:25px;letter-spacing:2px}.brand small{display:block;letter-spacing:2px;font:700 10px monospace;color:#f6d65c}.tools{margin-left:auto;display:flex;gap:11px}.tool{background:#34413a;color:#f3f5e8;border:1px solid #677367;padding:8px 13px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}.sprite{image-rendering:pixelated;vertical-align:middle}.heading{display:flex;align-items:center;gap:14px;margin:29px 0 19px}h1{font-size:clamp(26px,3vw,38px);margin:0;font-weight:950;letter-spacing:1px}.tag{font:700 12px monospace;letter-spacing:1px;border:1px solid #a7b995;background:#e3efd7;padding:5px 8px;color:#455a3a}.layout{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(245px,1fr);gap:20px;align-items:start}.stack{display:grid;gap:18px}.box{border:3px solid var(--edge);box-shadow:4px 4px #354231;background:var(--paper)}.scene{position:relative;overflow:hidden;background:#83d3f6}.scene>canvas{display:block;width:100%;aspect-ratio:2.52;image-rendering:pixelated}.track,.lap{position:absolute;top:13px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}.track{left:14px;background:#23342dec;color:white;padding:7px 10px}.lap{right:14px;background:#fffcedee;border:2px solid #354236;padding:4px 8px;font-family:monospace}.progress{background:#28342e;color:white;display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:13px;font-weight:700}.rail{height:12px;flex:1;background:#46544a;border:1px solid #17251c;overflow:hidden}.fill{height:100%;background:#a7d863;width:0%;transition:width .18s}.num{font-family:"Courier New",monospace;font-weight:900}.card{padding:18px 20px}.cardHead,h2{display:flex;align-items:center;gap:9px}h2{font-size:18px;font-weight:900;margin:0}.count{margin-left:auto;color:#667061;font:700 13px monospace}.typeZone{text-align:center;background:#f2f2e6;border:2px dashed #c6cab7;margin:15px 0 13px;padding:17px 4px 12px}.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:7px}.key{font:900 clamp(23px,2.8vw,39px)/1 "Courier New",monospace;padding:7px 0;width:1.24em;background:#fffef7;border:2px solid #838b79;box-shadow:0 3px #a7ae9c}.key.current{background:var(--yellow);border-color:#3b4230;box-shadow:0 3px #687042}.key.good{background:#c8e5af;color:#497633}.key.err{background:#ffa08d}.hint{font-size:13px;color:#626a58;margin:12px 0 0}.actions{display:flex;align-items:center;gap:12px}.play,.secondary,.modal button{border:2px solid var(--edge);box-shadow:2px 3px var(--edge);font-weight:850;padding:9px 14px}.play{background:var(--yellow);min-width:132px}.secondary,.modal button{background:#f7f7ed}.shortcut{font-size:12px;color:#747b6b;margin-left:auto}.sideHead{background:#e8eddb;border-bottom:2px solid var(--edge);padding:12px 15px}.metrics{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px 9px;background:#f1f2e7;border:1px solid #d6dbcb}.metric label{display:flex;align-items:center;gap:6px;color:#555f50;font-size:13px;font-weight:700}.value{font:bold 26px/1.25 "Courier New",monospace;margin-top:5px}.value small{font:600 11px system-ui;color:#626d5d;margin-left:4px}.levels{display:grid;gap:9px;padding:13px}.level{text-align:left;background:#f8f8ef;border:2px solid #c4cbb8;display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:54px}.level.active{background:#edf6d9;border-color:#617e42}.level b,.level small{display:block}.level b{font-size:15px}.level small{font-size:12px;color:#66705d;margin-top:2px}.radio{margin-left:auto;width:13px;height:13px;border:2px solid #a5ad98}.active .radio{background:#708e4b;box-shadow:inset 0 0 0 2px #edf6d9;border-color:#617e42}footer{font:700 11px monospace;letter-spacing:1px;color:#73806d;margin-block:27px;display:flex;gap:12px;align-items:center}footer:after{content:"";height:2px;background:#cbd2bf;flex:1}dialog{border:3px solid var(--edge);box-shadow:5px 5px var(--edge);background:var(--paper);color:var(--ink);width:min(400px,90vw);padding:24px}dialog::backdrop{background:#15251eb0}.modal p{line-height:1.8}.modal button{background:var(--yellow)}.tinyInput{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}.status{font-size:13px;color:#59664b}@media(max-width:840px){.layout{grid-template-columns:minmax(0,1fr) 235px;gap:13px}.card{padding:13px}.shortcut{display:none}.bar,main,footer{padding-inline:17px}}@media(max-width:680px){.layout{grid-template-columns:1fr}.bar{height:62px}.brand{font-size:20px}.tool{padding:8px}.tool span{display:none}.heading{margin:18px 0 13px}.stack{gap:13px}.scene>canvas{aspect-ratio:2.05}.levels{gap:6px}.typeZone{padding-block:14px}.key{font-size:26px}.letters{gap:4px}.track,.lap{top:7px;font-size:11px}.track{left:7px}.lap{right:7px}.progress{padding:10px}.actions{flex-wrap:wrap}}
+
+.bar,main,footer{max-width:1720px;padding-inline:clamp(14px,2.6vw,42px)}
+.layout{grid-template-columns:minmax(0,1fr) minmax(235px,285px)}
+.scene>canvas{aspect-ratio:2.52}
+.garage,.stages{display:grid;gap:6px;padding:10px 13px}
+.garage{grid-template-columns:1fr 1fr}.garage label{font-size:13px;font-weight:800;min-width:0}
+.garage select{width:100%;padding:6px 2px;margin-top:4px;background:#fffef7;border:2px solid #c4cbb8;color:inherit;font:inherit}
+.stages{grid-template-columns:repeat(5,1fr);padding-top:0}
+.stage{padding:5px 0;background:#fffef7;border:2px solid #c4cbb8;font-weight:800}
+.stage[aria-pressed=true]{background:#edf6d9;border-color:#617e42}
+.stage small{display:block;color:#835e10;font-size:10px}
+.brief{margin:0;padding:0 13px 12px;font-size:13px}
+.raceHud{display:flex;gap:6px 18px;flex-wrap:wrap;padding:7px 13px;background:#39483e;color:white;font-size:13px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="bar"><canvas class="sprite" data-icon="car" width="48" height="40"></canvas><div class="brand">方块飞车<small>BLOCK RACER</small></div><div class="tools"><button class="tool" id="sound" aria-label="背景音乐和音效" aria-pressed="true" title="背景音乐和音效"><canvas class="sprite" data-icon="sound" width="19" height="19"></canvas><span>声音开</span></button><button class="tool" id="help" aria-label="玩法说明"><b>?</b><span>玩法说明</span></button></div></div></header>
 <main><div class="heading"><canvas class="sprite" data-icon="flag" width="36" height="36"></canvas><h1>打字训练场</h1><span class="tag">单人练习</span></div>
-<div class="layout"><section class="stack"><div class="box"><div class="scene"><canvas id="world" width="720" height="286" aria-label="像素森林公路上的橙色赛车"></canvas><div class="track"><canvas data-icon="grass" class="sprite" width="21" height="21"></canvas>森林公路</div><div class="lap"><canvas data-icon="flag" class="sprite" width="16" height="16"></canvas><span id="meters">0 / 1000 m</span></div></div><div class="progress">赛道进度<div class="rail"><div class="fill" id="fill"></div></div><span class="num" id="percent">0%</span></div></div>
-<div class="box card"><div class="cardHead"><h2><canvas data-icon="keyboard" class="sprite" width="25" height="22"></canvas>打字加速区</h2><span class="count" id="counter"></span></div><div class="typeZone" id="zone"><input id="typing" class="tinyInput" aria-label="输入目标字母" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="letters" id="letters"></div><p class="hint" id="hint"></p></div><div class="actions"><button class="play" id="play">▶ 开始比赛</button><button class="secondary" id="reset">↻ 重置</button><span class="shortcut">空格键 开始 / 暂停</span></div></div></section>
-<aside class="stack"><div class="box"><h2 class="sideHead"><canvas data-icon="gauge" class="sprite" width="23" height="23"></canvas>赛车仪表盘</h2><div class="metrics" id="metrics"></div></div><div class="box"><h2 class="sideHead"><canvas data-icon="sliders" class="sprite" width="23" height="23"></canvas>难度选择</h2><div class="levels" id="levels"></div></div></aside></div></main>
+<div class="layout"><section class="stack"><div class="box"><div class="scene"><canvas id="world" width="720" height="286" aria-label="像素赛车比赛画面"></canvas><div class="track"><canvas data-icon="grass" class="sprite" width="21" height="21"></canvas><span id="trackName"></span></div><div class="lap"><canvas data-icon="flag" class="sprite" width="16" height="16"></canvas><span id="meters">0 / 1000 m</span></div></div><div class="raceHud"><span id="rival"></span><span id="item" aria-live="polite"></span></div><div class="progress">赛道进度<div class="rail"><div class="fill" id="fill"></div></div><span class="num" id="percent">0%</span></div></div>
+<div class="box card"><div class="cardHead"><h2><canvas data-icon="keyboard" class="sprite" width="25" height="22"></canvas>打字加速区</h2><span class="count" id="counter"></span></div><div class="typeZone" id="zone"><input id="typing" class="tinyInput" aria-label="输入目标字母" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="letters" id="letters"></div><p class="hint" id="hint"></p></div><div class="actions"><button class="play" id="play">▶ 开始比赛</button><button class="secondary" id="reset">↻ 重置</button><button class="secondary" id="next" hidden>下一关</button><span class="shortcut">空格键 开始 / 暂停</span></div></div></section>
+<aside class="stack"><div class="box"><h2 class="sideHead"><canvas data-icon="gauge" class="sprite" width="23" height="23"></canvas>赛车仪表盘</h2><div class="metrics" id="metrics"></div></div><div class="box"><h2 class="sideHead"><canvas data-icon="sliders" class="sprite" width="23" height="23"></canvas>难度选择</h2><div class="levels" id="levels"></div><div class="stages" id="stages" aria-label="关卡选择"></div><p class="brief" id="brief"></p></div><div class="box"><h2 class="sideHead">车库</h2><div class="garage"><label>地图<select id="map"></select></label><label>赛车<select id="vehicle"></select></label></div></div></aside></div></main>
 <footer><canvas data-icon="car" class="sprite" width="24" height="19"></canvas>BLOCK RACER · 方块飞车</footer>
 <dialog class="modal" id="modal"><h2 id="dialogTitle"></h2><p id="dialogBody"></p><button id="closeModal">知道了</button></dialog>
 <script>
@@ -39,6 +53,46 @@ const difficulties=[
 $('levels').innerHTML=difficulties.map(([icon,name,desc],i)=>'<button class="level" data-level="'+i+'"><canvas class="sprite" data-icon="'+icon+'" width="35" height="33"></canvas><span><b>'+name+'</b><small>'+desc+'</small></span><i class="radio"></i></button>').join('');
 $('metrics').innerHTML=[['bolt','打字速度','speed','字/分'],['target','准确率','accuracy','%'],['fire','连续命中','combo','次'],['clock','比赛用时','time','']].map(([icon,name,id,unit])=>'<div class="metric"><label><canvas class="sprite" data-icon="'+icon+'" width="16" height="16"></canvas>'+name+'</label><div class="value"><span id="'+id+'"></span><small>'+unit+'</small></div></div>').join('');
 paintIcons();
+const maps=[
+  {name:'森林公路',sky:'#85cff1',hills:['#a1ccd0','#77bda3'],ground:['#8ec74c','#8ac14a','#94c84f','#85bf49'],detail:'#add357',road:'#677376',scenery:tree},
+  {name:'落日峡谷',sky:'#ffc28a',hills:['#d68b64','#bb674e'],ground:['#d89755','#cb824d','#e1a15c','#d38a51'],detail:'#f3b778',road:'#665553',scenery:(x,z,id)=>box(x,0,z,2.5,1.6+rand(id)*3,1.8,'#eead72','#bc6743','#95503d')},
+  {name:'冰原雪道',sky:'#c7e9ff',hills:['#e3f7ff','#9cbdd9'],ground:['#eaf7ff','#d9eefb','#effaff','#cfe4f4'],detail:'#fff',road:'#536982',scenery:(x,z,id)=>box(x,0,z,1.8,2+rand(id)*4,1.8,'#ecfcff','#97d4eb','#6fa8cd')},
+  {name:'霓虹夜城',sky:'#221f49',hills:['#373164','#494274'],ground:['#282948','#302b50','#3b315b','#282c50'],detail:'#c94bbc',road:'#393951',scenery:(x,z,id)=>{
+    const height=4+rand(id)*8;
+    box(x,0,z,2.8,height,2.4,'#645296','#383060','#291e46');
+    for(let y=1;y<height-1;y+=1.5)box(x,y,z-1.21,1.5,.24,.04,'#8ff9ff','#57ddea','#569bc3');
+  }}
+];
+const vehicles=[
+  {name:'橙焰 GT',body:['#ff9b34','#d14c24','#dc6423'],width:1,height:1,stripe:'#fff0b0'},
+  {name:'蓝电 RS',body:['#5cddff','#1163ad','#277fd2'],width:.86,height:.86,stripe:'#d7f8ff'},
+  {name:'紫晶 Rally',body:['#d898fc','#8946b8','#a357cd'],width:1.13,height:1.13,stripe:'#ffd993'}
+];
+const stages=[
+  {name:'起步挑战',groups:6,item:'coin',at:[2,4],pace:110},
+  {name:'氮气冲刺',groups:7,item:'boost',at:[2,5],pace:125},
+  {name:'影子车手',groups:8,item:'coin',at:[2,5,7],pace:140,rival:true},
+  {name:'护盾耐力赛',groups:9,item:'shield',at:[2,5,7],pace:155,rival:true},
+  {name:'冠军对决',groups:10,item:'boost',at:[2,5,8],pace:175,rival:true}
+];
+const bonusWords=[['fall','salad','glass','dash','flag'],['track','boost','drift','wheel','sprint'],['IceRoad','TurboBoost','NightRace','PitLane','GrandPrix']];
+const items={coin:'金币',boost:'氮气',shield:'护盾'};
+let stageIndex=0,mapIndex=0,vehicleIndex=0,collected=0,shields=0,mistakes=0,nitro=0,notice='';
+let bestStars={};
+try{bestStars=JSON.parse(localStorage.getItem('block-racer-stars')||'{}')||{}}catch{}
+const course=()=>stages[stageIndex];
+const recordKey=()=>level+'-'+stageIndex;
+const rivalTime=()=>sequence.join('').length*60000/(course().pace+level*12);
+const rivalProgress=()=>Math.min(100,spent()*100/rivalTime());
+for(const [id,options] of [['map',maps],['vehicle',vehicles]]){
+  $(id).innerHTML=options.map(({name},i)=>'<option value="'+i+'">'+name+'</option>').join('');
+}
+function renderStages(){
+  $('stages').innerHTML=stages.map((stage,i)=>{
+    const stars=Number(bestStars[level+'-'+i])||0;
+    return '<button class="stage" data-stage="'+i+'" aria-pressed="'+(i===stageIndex)+'" aria-label="第 '+(i+1)+' 关 '+stage.name+'，最高 '+stars+' 星">'+(i+1)+'<small>'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</small></button>';
+  }).join('');
+}
 const ctx=$('world').getContext('2d');
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))}
 function poly(points,col){ctx.fillStyle=col;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(Math.round(x),Math.round(y)):ctx.moveTo(Math.round(x),Math.round(y)));ctx.closePath();ctx.fill()}
@@ -55,24 +109,36 @@ const pine=id%4===0;for(let j=0;j<3;j++){const w=(pine?3.3:3.75)-j*(pine?1:.65);
 for(let m=0;m<4;m++){let xx=x-w*.43+rand(id*17+j*5+m)*w*.74;let yy=h-1.57+j*.87+rand(id*8+m)*.8;const p=project(xx,yy,z-w*.38-.01);rect(p[0],p[1],.25*focus/z,.14*focus/z,m%2?'#66ad42':'#488e3c')}}}
 function cloud(x,y,s){rect(x,y+7*s,51*s,7*s,'#c0e9ed');rect(x+3*s,y+4*s,45*s,7*s,'#fbffed');rect(x+10*s,y,16*s,10*s,'#fbffed');rect(x+24*s,y+2*s,12*s,8*s,'#fbffed')}
 let camera=0,targetCamera=0;
-function draw(){rect(0,0,720,286,'#85cff1');cloud(32,20,1.12);cloud(201,15,.82);cloud(395,30,.86);cloud(565,10,1.28);cloud(680,43,.75);
-for(let layer=0;layer<2;layer++)for(let i=0;i<62;i++){const x=i*12,h=Math.round((Math.sin(i*.24+layer*2)*9+Math.cos(i*.57)*6+rand(Math.floor(i/3)+layer)*6+(layer?16:35))/5)*5;rect(x,87-h,12,55,layer?'#77bda3':'#a1ccd0')}
-rect(0,horizon+2,720,204,'#83b943');poly([[353,horizon],[367,horizon],[710,286],[10,286]],'#687675');
+function draw(){const map=maps[mapIndex], vehicle=vehicles[vehicleIndex];rect(0,0,720,286,map.sky);if(mapIndex!==3){cloud(32,20,1.12);cloud(201,15,.82);cloud(395,30,.86);cloud(565,10,1.28);cloud(680,43,.75)}else{for(let i=0;i<30;i++)rect(rand(i)*720,rand(i+30)*60,2,2,'#f5deff')}
+for(let layer=0;layer<2;layer++)for(let i=0;i<62;i++){const x=i*12,h=Math.round((Math.sin(i*.24+layer*2)*9+Math.cos(i*.57)*6+rand(Math.floor(i/3)+layer)*6+(layer?16:35))/5)*5;rect(x,87-h,12,55,map.hills[layer])}
+rect(0,horizon+2,720,204,map.ground[0]);poly([[353,horizon],[367,horizon],[710,286],[10,286]],map.road);
 const shift=camera%4,base=Math.floor(camera/4);
 for(let i=49;i>=0;i--){let far=4.1+i*4-shift,near=Math.max(1,far-4);if(far<=1)continue;const id=i+base,shade=id%2===0;
-tile(-4.8,near,4.8,far,.01,shade?'#677376':'#697579');
+tile(-4.8,near,4.8,far,.01,map.road);
 for(const side of [-1,1]){tile(side*4.8,near,side*5.32,far,.015,shade?'#fff3d8':'#e3694e');
-for(let k=0;k<10;k++){const xx=side*(5.32+k*2.7);tile(xx,near,xx+side*2.7,far,0,['#8ec74c','#8ac14a','#94c84f','#85bf49'][Math.floor(rand(id*3+k*7+side)*4)]);const x=xx+side*rand(id+k)*2;tile(x,near+.3,x+.24,Math.min(far,near+.6),.02,'#add357')}
+for(let k=0;k<10;k++){const xx=side*(5.32+k*2.7);tile(xx,near,xx+side*2.7,far,0,map.ground[Math.floor(rand(id*3+k*7+side)*4)]);const x=xx+side*rand(id+k)*2;tile(x,near+.3,x+.24,Math.min(far,near+.6),.02,map.detail)}
 }if(shade){for(const x of [-1.62,1.62])tile(x-.074,near+.35,x+.074,far-.35,.03,'#f4efce')}
-if(i>0&&far>4){for(const s of [-1,1]){let n=id+(s<0?22:0);if(n%3!==1)tree(s*(8.4+rand(n)*10),far,n);if(n%3===0)tree(s*(6.9+rand(n+1)*1.4),far-.2,n+2);if(n%4===0){box(s*5.65,0,far,.23,.9,.28,'#ededcf','#faf1d6','#babda6');box(s*5.65,.54,far,.24,.17,.29,'#57605a','#e47246','#cb653e')}if(n%3===1){let x=s*6.35;box(x,0,far,.09,.3,.09,'#66aa43','#458740','#427641');box(x,.3,far,.24,.15,.18,'#ffda50','#ffb653','#dd9248')}}}}
+if(i>0&&far>4){for(const s of [-1,1]){let n=id+(s<0?22:0);if(n%3!==1)map.scenery(s*(8.4+rand(n)*10),far,n);if(n%3===0)map.scenery(s*(6.9+rand(n+1)*1.4),far-.2,n+2);if(n%4===0){box(s*5.65,0,far,.23,.9,.28,'#ededcf','#faf1d6','#babda6');box(s*5.65,.54,far,.24,.17,.29,'#57605a','#e47246','#cb653e')}if(n%3===1){let x=s*6.35;box(x,0,far,.09,.3,.09,'#66aa43','#458740','#427641');box(x,.3,far,.24,.15,.18,'#ffda50','#ffb653','#dd9248')}}}}
+const progress=raceProgress();
+if(course().rival){
+  const z=Math.max(3.9,Math.min(42,8+(rivalProgress()-progress)*.26));
+  box(3,.22,z,1.7,.57,2,'#ec8cb5','#b32f65','#702953');
+  box(3,.78,z+.2,1.18,.4,.83,'#f5abbc','#79436a','#593751');
+}
+const pickup=course().at[collected];
+if(pickup!==undefined){
+  const z=7+Math.max(0,pickup*100/sequence.length-progress)*.52;
+  const colors={coin:['#fff28b','#e9a522','#ba7314'],boost:['#81f8ff','#1ebacd','#187d98'],shield:['#b7adff','#8461db','#5536a5']};
+  box(0,.43,z,.64,.7,.55,...colors[course().item]);
+}
 const bob=state==='running'&&Math.abs(targetCamera-camera)>.1?Math.sin(camera*1.6)*.015:0;
-const car=(x,y,z,w,h,d,t,f,s)=>box(x,y+bob,z,w,h,d,t,f,s);
+const car=(x,y,z,w,h,d,t,f,s)=>box(x*vehicle.width,y*vehicle.height+bob,z,w*vehicle.width,h*vehicle.height,d,t,f,s);
 tile(-1.22,4.15,1.22,6.5,.025,'#4e595b');
 for(const x of [-.88,.88]){car(x,.08,6.12,.42,.57,.68,'#43494a','#242b2b','#343a39');car(x,.07,4.62,.48,.6,.75,'#43494a','#222827','#333b37')}
-car(0,.31,5.42,1.98,.48,2.3,'#ff9b34','#d14c24','#dc6423');car(0,.7,5.45,1.96,.19,2.08,'#ffa734','#f57c29','#d96320');
-car(0,.88,5.74,1.48,.47,.94,'#ffc049','#dd6e22','#f58827');car(0,.95,5.24,1.3,.32,.05,'#b5ebec','#438797','#356679');car(-.23,1.11,5.20,.51,.075,.025,'#a6e3e7','#84ccdb','#84ccdb');
-car(0,1.34,5.72,1.53,.075,1.02,'#ffb739','#ff962b','#d97123');
-for(const x of [-.26,.26]){tile(x-.09,5.21,x+.09,6.2,1.42+bob,'#fff0b0');tile(x-.09,4.43,x+.09,5.17,.901+bob,'#ffe6a7')}
+car(0,.31,5.42,1.98,.48,2.3,...vehicle.body);car(0,.7,5.45,1.96,.19,2.08,...vehicle.body);
+car(0,.88,5.74,1.48,.47,.94,...vehicle.body);car(0,.95,5.24,1.3,.32,.05,'#b5ebec','#438797','#356679');car(-.23,1.11,5.20,.51,.075,.025,'#a6e3e7','#84ccdb','#84ccdb');
+car(0,1.34,5.72,1.53,.075,1.02,...vehicle.body);
+for(const x of [-.26,.26]){tile(x-.09,5.21,x+.09,6.2,1.42*vehicle.height+bob,vehicle.stripe);tile(x-.09,4.43,x+.09,5.17,.901*vehicle.height+bob,vehicle.stripe)}
 car(0,.27,4.22,2.06,.14,.19,'#525e5d','#333c3d','#242c2b');
 for(const x of [-.7,.7]){car(x,.56,4.25,.43,.17,.1,'#ffae6f','#ff4a34','#b73c20');car(x,.85,4.65,.12,.18,.14,'#343c39','#38423f','#29322e')}
 car(0,1,4.62,2.19,.105,.3,'#484c45','#2a312f','#333a34');car(0,.47,4.24,.48,.13,.08,'#f4e4a2','#fff0b0','#d8cfa0');
@@ -144,24 +210,123 @@ function startMusic() {
   } catch { /* Audio is optional on browsers without Web Audio support. */ }
 }
 function beep(freq,duration){if(!sound)return;try{audioContext();const osc=soundCtx.createOscillator(),gain=soundCtx.createGain();osc.type='square';osc.frequency.value=freq;gain.gain.setValueAtTime(.023,soundCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,soundCtx.currentTime+duration);osc.connect(gain).connect(soundCtx.destination);osc.start();osc.stop(soundCtx.currentTime+duration)}catch{}}
-function reset(){stopMusic();clearTimeout(errTimer);state='ready';word=pos=hits=tries=combo=elapsed=camera=targetCamera=0;error=false;sequence=[...difficulties[level][3]];for(let i=sequence.length-1;i>1;i--){const j=1+Math.floor(Math.random()*i);[sequence[i],sequence[j]]=[sequence[j],sequence[i]]}render();draw()}
+function reset(){
+  stopMusic();
+  clearTimeout(errTimer);
+  state='ready';
+  word=pos=hits=tries=combo=elapsed=camera=targetCamera=0;
+  collected=shields=mistakes=nitro=0;
+  notice='';
+  error=false;
+  const pool=[...difficulties[level][3],...bonusWords[level]];
+  sequence=Array.from({length:course().groups},(_,i)=>pool[(stageIndex*3+i)%pool.length]);
+  renderStages();
+  render();
+  draw();
+}
+function raceProgress(){
+  return word>=sequence.length?100:(word+pos/sequence[word].length)*100/sequence.length;
+}
+function updateRival(){
+  $('rival').textContent=course().rival?'对手进度 '+Math.floor(rivalProgress())+'%':'计时练习';
+}
 function stats(){const ms=spent(),sec=Math.floor(ms/1000);$('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('accuracy').textContent=tries?Math.round(hits*100/tries):100;$('combo').textContent=combo;$('speed').textContent=ms>=1000?Math.round(hits*60000/ms):0}
-function render(){const done=state==='finished',str=sequence[Math.min(word,9)],metres=done?1000:Math.floor((word+pos/str.length)*100);
+function render(){const done=state==='finished',str=sequence[Math.min(word,sequence.length-1)],metres=Math.floor(raceProgress()*10);
 $('letters').innerHTML=[...str].map((c,i)=>'<span class="key '+(done||i<pos?'good':i===pos?'current '+(error?'err':''):'')+'">'+c+'</span>').join('');
-$('counter').textContent='词组 '+String(Math.min(10,word+1)).padStart(2,'0')+' / 10';
+$('counter').textContent='词组 '+String(Math.min(sequence.length,word+1)).padStart(2,'0')+' / '+sequence.length;
 $('hint').textContent=({ready:'准备就绪！开始后，依次敲击上方字母键。',paused:'比赛已暂停，继续后从当前字母出发。',running:error?'再试一次，敲击高亮的字母键。':level===2?'注意大小写，按住 Shift 输入大写字母。':'跟随高亮字母，每次命中都会向前加速。',finished:'冲线成功！再跑一场，挑战自己的速度。'})[state];
 $('play').textContent=({ready:'▶ 开始比赛',running:'Ⅱ 暂停比赛',paused:'▶ 继续比赛',finished:'▶ 再来一场'})[state];
-$('meters').textContent=metres+' / 1000 m';$('percent').textContent=Math.floor(metres/10)+'%';$('fill').style.width=metres/10+'%';document.querySelectorAll('.level').forEach((b,i)=>{b.classList.toggle('active',i===level);b.setAttribute('aria-pressed',i===level);b.disabled=state==='running'||state==='paused'});stats()}
+$('meters').textContent=metres+' / 1000 m';$('percent').textContent=Math.floor(metres/10)+'%';$('fill').style.width=metres/10+'%';document.querySelectorAll('.level').forEach((b,i)=>{b.classList.toggle('active',i===level);b.setAttribute('aria-pressed',i===level);b.disabled=state==='running'||state==='paused'});
+const locked=state==='running'||state==='paused';
+document.querySelectorAll('.stage,#map,#vehicle').forEach(control=>control.disabled=locked);
+$('next').hidden=!done||stageIndex===stages.length-1;
+$('trackName').textContent=maps[mapIndex].name;
+$('brief').textContent=course().name+' · '+sequence.length+' 组 · '+items[course().item]+' × '+course().at.length;
+$('item').textContent=items[course().item]+' '+collected+'/'+course().at.length+(notice?' · '+notice:'');
+updateRival();
+stats()
+}
 function pause(){if(state==='running'){elapsed=spent();state='paused';stopMusic();render()}}
 function play(){if(state==='running'){pause();return}if(state==='finished')reset();state='running';since=now();startMusic();render();$('typing').focus({preventScroll:true})}
 function modal(title,body,close){$('dialogTitle').textContent=title;$('dialogBody').textContent=body;$('closeModal').textContent=close;$('modal').showModal()}
-function typeChar(c){if(state!=='running')return;const str=sequence[word];tries++;if(c===str[pos]){pos++;hits++;combo++;targetCamera+=3;error=false;beep(pos===str.length?720:460,.045);if(pos===str.length){word++;pos=0}if(word===10){elapsed=spent();state='finished';stopMusic();render();modal('🏁 冲线成功！','你完成了森林公路的 1000 米挑战！用时 '+$('time').textContent+'，准确率 '+$('accuracy').textContent+'%，打字速度 '+$('speed').textContent+' 字/分。','查看赛道');return}}else{combo=0;error=true;beep(150,.08);clearTimeout(errTimer);errTimer=setTimeout(()=>{error=false;render()},420)}render()}
-$('play').onclick=play;$('reset').onclick=reset;$('levels').onclick=e=>{const b=e.target.closest('.level');if(b&&!b.disabled){level=Number(b.dataset.level);reset()}};
+function finish(){
+  elapsed=spent();
+  state='finished';
+  stopMusic();
+  const accuracy=100*(tries-mistakes)/tries;
+  const onTime=elapsed-nitro<=rivalTime();
+  const stars=1+Number(accuracy>=85)+Number(accuracy>=95&&onTime);
+  bestStars[recordKey()]=Math.max(stars,bestStars[recordKey()]||0);
+  try{localStorage.setItem('block-racer-stars',JSON.stringify(bestStars))}catch{}
+  renderStages();
+  render();
+  const result=course().rival?(onTime?'计分成绩领先对手':'对手先冲线'):'完成计时赛';
+  const boost=nitro?'，氮气抵扣 '+nitro/1000+' 秒':'';
+  modal('冲线成功 · '+'★'.repeat(stars)+'☆'.repeat(3-stars),
+    maps[mapIndex].name+' · '+course().name+'。'+result+'，用时 '+$('time').textContent+
+    '，打字准确率 '+$('accuracy').textContent+'%，评分准确率 '+Math.round(accuracy)+'%'+boost+
+    '。三星目标为评分准确率至少 95%，计分用时不超过 '+(rivalTime()/1000).toFixed(1)+' 秒。','查看赛道');
+}
+function typeChar(c){
+  if(state!=='running')return;
+  const str=sequence[word];
+  tries++;
+  if(c!==str[pos]){
+    combo=0;
+    if(shields>0){shields--;notice='护盾抵消一次评分失误，剩余 '+shields;}
+    else mistakes++;
+    error=true;
+    beep(150,.08);
+    clearTimeout(errTimer);
+    errTimer=setTimeout(()=>{error=false;render()},420);
+    render();
+    return;
+  }
+  pos++;
+  hits++;
+  combo++;
+  targetCamera+=3;
+  error=false;
+  beep(pos===str.length?720:460,.045);
+  if(pos===str.length){
+    word++;
+    pos=0;
+    if(word===course().at[collected]){
+      collected++;
+      if(course().item==='shield'){
+        shields++;
+        notice='护盾剩余 '+shields;
+      }else if(course().item==='boost'){
+        nitro+=1200;
+        targetCamera+=10;
+        notice='累计抵扣 '+nitro/1000+' 秒';
+      }else{
+        notice='已收集 '+collected+' 枚';
+      }
+      beep(920,.1);
+    }
+    if(word===sequence.length){finish();return}
+  }
+  render();
+}
+$('play').onclick=play;
+$('reset').onclick=reset;
+$('levels').onclick=e=>{
+  const button=e.target.closest('.level');
+  if(button&&!button.disabled){level=Number(button.dataset.level);stageIndex=0;reset()}
+};
+$('stages').onclick=e=>{
+  const button=e.target.closest('.stage');
+  if(button&&!button.disabled){stageIndex=Number(button.dataset.stage);reset()}
+};
+$('next').onclick=()=>{stageIndex++;reset()};
+$('map').onchange=e=>{mapIndex=Number(e.target.value);reset()};
+$('vehicle').onchange=e=>{vehicleIndex=Number(e.target.value);reset()};
 $('sound').onclick=()=>{sound=!sound;$('sound').querySelector('span').textContent=sound?'声音开':'声音关';$('sound').setAttribute('aria-pressed',sound);$('sound').style.opacity=sound?'1':'.65';if(sound){beep(500,.08);startMusic()}else stopMusic()};
-$('help').onclick=()=>{pause();modal('玩法说明','选择难度后开始比赛。切换到英文输入法，按顺序敲击黄色方块里的字母，每完成一组前进 100 米。输错可以立即重试。空格键暂停或继续，完成十组即可冲线。','知道了')};$('closeModal').onclick=()=>$('modal').close();
+$('help').onclick=()=>{pause();modal('玩法说明','选择地图、赛车、难度和关卡，再用英文输入法跟打高亮字母。输错可重试，空格键暂停或继续。完成指定词组会拾取道具。氮气抵扣计分用时，护盾抵消一次评分失误。冲线有一星，评分准确率达到 85% 得两星，达到 95% 且在目标时间内得三星。','知道了')};$('closeModal').onclick=()=>$('modal').close();
 $('zone').onclick=()=>{if(state==='running')$('typing').focus()};
-document.addEventListener('keydown',e=>{if($('modal').open||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;if(e.code==='Space'){if(e.target.closest('button')&&e.target!==$('play'))return;e.preventDefault();if(!e.repeat)play();return}if(state==='running'&&e.key.length===1){e.preventDefault();if(!e.repeat)typeChar(e.key)}});
+document.addEventListener('keydown',e=>{if($('modal').open||e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;if(e.code==='Space'){if(e.target.closest('button,select')&&e.target!==$('play'))return;e.preventDefault();if(!e.repeat)play();return}if(state==='running'&&e.key.length===1){e.preventDefault();if(!e.repeat)typeChar(e.key)}});
 $('typing').oninput=e=>{if(e.isComposing)return;const v=e.target.value;e.target.value='';if(v.length===1)typeChar(v)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-reset();let last=0;function animate(t){if(t-last>=32){last=t;if(state==='running'&&targetCamera-camera>.01){camera+=(targetCamera-camera)*.12;draw()}if(state==='running')stats()}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+reset();let last=0;function animate(t){if(t-last>=32){last=t;if(state==='running'){camera+=(targetCamera-camera)*.12;draw();stats();updateRival()}}requestAnimationFrame(animate)}requestAnimationFrame(animate);
 </script></body></html>
