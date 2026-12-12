@@ -91,9 +91,9 @@ fire:['    3','    33','   3533','  335533',' 33555533',' 35525553','  355553','
 const palette={'0':'#29342d','1':'#141c1a','2':'#fcf9df','3':'#ee673c','4':'#86e1eb','5':'#ffcd43','6':'#66ad46','7':'#a2cf58','8':'#705139','9':'#ac794b','a':'#c9935d','b':'#a5afa6','c':'#737f79','d':'#42cbca','e':'#228e96'};
 function paintIcons(){document.querySelectorAll('[data-icon]').forEach(c=>{const rows=icons[c.dataset.icon],w=Math.max(...rows.map(r=>r.length));const sw=c.width,sh=c.height;c.style.width=sw+'px';c.style.height=sh+'px';c.width=w;c.height=rows.length;const g=c.getContext('2d');rows.forEach((r,y)=>[...r].forEach((v,x)=>{if(palette[v]){g.fillStyle=palette[v];g.fillRect(x,y,1,1)}}))})}
 const difficulties=[
-['grass','新手车手','基础键位 · 字母组合',['asdf','jkl','fjfj','slsl','dkdk','asdf','jklj','ask','lad','flask']],
-['stone','进阶车手','单词练习 · 常见词汇',['tree','green','stone','river','apple','grass','road','light','cloud','block']],
-['gem','极速车手','大小写练习 · 进阶词汇',['Forest','Mountain','Speedway','Treasure','Sunlight','RaceTrack','Keyboard','Adventure','Explorer','FinishLine']]];
+['grass','新手车手','基础键位 · 字母组合'],
+['stone','进阶车手','单词练习 · 常见词汇'],
+['gem','极速车手','大小写练习 · 进阶词汇']];
 $('levels').innerHTML=difficulties.map(([icon,name,desc],i)=>'<button class="level" data-level="'+i+'"><canvas class="sprite" data-icon="'+icon+'" width="35" height="33"></canvas><span><b>'+name+'</b><small>'+desc+'</small></span><i class="radio"></i></button>').join('');
 $('metrics').innerHTML=[['bolt','打字速度','speed','字/分'],['target','准确率','accuracy','%'],['fire','连续命中','combo','次'],['clock','比赛用时','time','']].map(([icon,name,id,unit])=>'<div class="metric"><label><canvas class="sprite" data-icon="'+icon+'" width="16" height="16"></canvas>'+name+'</label><div class="value"><span id="'+id+'"></span><small>'+unit+'</small></div></div>').join('');
 paintIcons();
@@ -120,7 +120,79 @@ const stages=[
   {name:'护盾耐力赛',groups:9,item:'shield',at:[2,5,7],pace:100,rival:true},
   {name:'冠军对决',groups:10,item:'boost',at:[2,5,8],pace:115,rival:true}
 ];
-const bonusWords=[['fall','salad','glass','dash','flag'],['track','boost','drift','wheel','sprint'],['IceRoad','TurboBoost','NightRace','PitLane','GrandPrix']];
+const beginnerKeys=[
+  'asdfjkl',
+  'asdfghjkl',
+  'asdfghjklruei',
+  'asdfghjklrueiwotyqp',
+  'abcdefghijklmnopqrstuvwxyz'
+];
+const commonWords=`
+  tree green stone river apple grass road light cloud block track boost drift wheel sprint
+  speed race pilot drive motor brake turn quick jump dash fuel turbo tire route curve
+  sky moon star sun rain snow wind storm wave beach ocean lake sand hill rock
+  path park field trail bridge tower city train plane boat bike ship camp farm town
+  red blue gold pink white black brown bright dark flash spark fire water ice flame
+  fox bear zebra tiger lion panda whale fish duck bird horse cat dog wolf eagle
+  game play team win goal start finish score level fast slow left right zoom chase
+  key space shift click press type code pixel box music sound smile dream brave lucky
+  orange bread fruit grape peach lemon honey milk book clock table chair queen quiet prize
+`.trim().split(/\s+/);
+const expertWords=`
+  Forest Mountain Speedway Treasure Sunlight RaceTrack Keyboard Adventure Explorer FinishLine
+  IceRoad TurboBoost NightRace PitLane GrandPrix FastLane CityLights SkyBridge StarTrail SnowPeak
+  RoadTrip RedRocket BlueWave FireFly MoonRise CloudNine SeaBreeze NorthWind RiverBend SunValley
+  GoldRush SpeedLimit DriveMode FuelTank PitStop LapTime RaceDay GearShift DriftKing RoadRunner
+  JetStream QuickTurn WindPower LightBeam SandDune GreenFlag FastTrack FinalLap TeamSpirit RaceCar
+  JetPack CheckPoint SnowDrift NightSky DeepSpace WildCard IceStorm SkyHigh CoolDown PowerUp
+  AirTime TimeTrial HighScore NewRecord TopSpeed FullSpeed DarkHorse WindTunnel CoastRoad ZeroHour
+  Sunrise Sunset Thunder Rainbow Blizzard Horizon Canyon Volcano Glacier Waterfall
+  Circuit Champion Victory Journey Balance Crystal Diamond Velocity Engine Overtake
+  Puzzle Galaxy Quantum Example Oxygen Phoenix Jaguar Zephyr Express ZigZag
+`.trim().split(/\s+/);
+const recentRounds=difficulties.map(()=>[]);
+
+function randomIndex(length){
+  return Math.floor(Math.random()*length);
+}
+
+function generateSequence(){
+  const history=recentRounds[level];
+  const recent=new Set(history.flat());
+  const keys=beginnerKeys[stageIndex];
+  let pool;
+  if(level===0){
+    // Draw distinct starting pairs, then complete each combination independently.
+    pool=[];
+    for(const first of keys){
+      for(const second of keys){
+        if(first!==second&&!recent.has(first+second))pool.push(first+second);
+      }
+    }
+  }else{
+    pool=(level===1?commonWords:expertWords).filter(word=>!recent.has(word));
+  }
+  const picked=[];
+  while(picked.length<course().groups){
+    picked.push(pool.splice(randomIndex(pool.length),1)[0]);
+  }
+  history.push(picked);
+  if(history.length>3)history.shift();
+
+  return picked.map(prompt=>{
+    if(level===0){
+      const length=3+randomIndex(3);
+      while(prompt.length<length){
+        const choices=keys.replace(prompt.at(-1),'');
+        prompt+=choices[randomIndex(choices.length)];
+      }
+    }else if(level===2&&/[A-Z]/.test(prompt.slice(1))&&Math.random()<.5){
+      // Compound words alternate between camelCase and PascalCase.
+      prompt=prompt[0].toLowerCase()+prompt.slice(1);
+    }
+    return prompt;
+  });
+}
 const items={coin:'金币',boost:'氮气',shield:'护盾'};
 let stageIndex=0,mapIndex=0,vehicleIndex=0,collected=0,shields=0,mistakes=0,nitro=0,notice='';
 let bestStars={};
@@ -306,8 +378,7 @@ function reset(){
   visibleProgress=boostEnd=0;
   notice='';
   error=false;
-  const pool=[...difficulties[level][3],...bonusWords[level]];
-  sequence=Array.from({length:course().groups},(_,i)=>pool[(stageIndex*3+i)%pool.length]);
+  sequence=generateSequence();
   renderStages();
   render();
   draw();
