@@ -20,6 +20,45 @@
 .brief{margin:0;padding:0 13px 12px;font-size:13px}
 .raceHud{display:flex;gap:6px 18px;flex-wrap:wrap;padding:7px 13px;background:#39483e;color:white;font-size:13px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}}
+.modal.finish{width:min(460px,92vw);text-align:center}
+.finish h2{justify-content:center;font-size:26px;letter-spacing:3px}
+.finish p{text-align:left;font-size:15px}
+.finish button{min-width:150px}
+.podium{display:none}
+.finish .podium{
+  display:flex;align-items:center;justify-content:center;gap:4%;
+  margin:-24px -24px 20px;padding:23px 0 33px;
+  background:radial-gradient(ellipse at center,#476147,#1e302a 75%);
+  border-bottom:4px solid var(--edge);position:relative;
+}
+.podium::after{
+  content:"";position:absolute;inset:auto 0 0;height:16px;
+  background:repeating-conic-gradient(#f7f4df 0 25%,#26312b 0 50%) 0 0/16px 16px;
+}
+.award{width:22%;aspect-ratio:1;position:relative;translate:0 6%;filter:drop-shadow(0 4px 0 #14231e)}
+.award:nth-child(2){width:27%;translate:0 -5%;--delay:.19s}
+.award:nth-child(3){--delay:.38s}
+.award::before{
+  content:"";position:absolute;inset:0;background:#51665a;
+  clip-path:polygon(45% 5%,55% 5%,55% 15%,60% 15%,60% 25%,65% 25%,65% 35%,95% 35%,95% 45%,90% 45%,90% 50%,85% 50%,85% 55%,80% 55%,80% 60%,75% 60%,75% 70%,80% 70%,80% 80%,85% 80%,85% 95%,75% 95%,75% 90%,65% 90%,65% 85%,55% 85%,55% 80%,45% 80%,45% 85%,35% 85%,35% 90%,25% 90%,25% 95%,15% 95%,15% 80%,20% 80%,20% 70%,25% 70%,25% 60%,20% 60%,20% 55%,15% 55%,15% 50%,10% 50%,10% 45%,5% 45%,5% 35%,35% 35%,35% 25%,40% 25%,40% 15%,45% 15%);
+}
+.award.earned{filter:drop-shadow(0 4px 0 #ac5f0d) drop-shadow(0 0 10px #ffda4366)}
+.earned::before{background:linear-gradient(135deg,#fff6aa 35%,#ffea49 35% 48%,#ffd322 48% 70%,#ffae12 70%)}
+.earned::after{
+  content:"";position:absolute;top:8%;right:6%;width:17%;height:17%;background:#fff9bf;
+  clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .earned{animation:awardPop .55s var(--delay,0s) both}
+  .earned::after{animation:glint .5s calc(var(--delay,0s) + .26s) both}
+}
+@keyframes awardPop{
+  0%{transform:scale(.15) rotate(-18deg);opacity:0}
+  50%{transform:scale(1.23) rotate(6deg);opacity:1}
+  72%{transform:scale(.93) rotate(-3deg)}
+  100%{transform:scale(1)}
+}
+@keyframes glint{0%{transform:scale(0)}50%{transform:scale(1.6)}100%{transform:scale(.9)}}
 </style></head><body>
 <header><div class="bar"><canvas class="sprite" data-icon="car" width="48" height="40"></canvas><div class="brand">方块飞车<small>BLOCK RACER</small></div><div class="tools"><button class="tool" id="sound" aria-label="背景音乐和音效" aria-pressed="true" title="背景音乐和音效"><canvas class="sprite" data-icon="sound" width="19" height="19"></canvas><span>声音开</span></button><button class="tool" id="help" aria-label="玩法说明"><b>?</b><span>玩法说明</span></button></div></div></header>
 <main><div class="heading"><canvas class="sprite" data-icon="flag" width="36" height="36"></canvas><h1>打字训练场</h1><span class="tag">单人练习</span></div>
@@ -27,7 +66,12 @@
 <div class="box card"><div class="cardHead"><h2><canvas data-icon="keyboard" class="sprite" width="25" height="22"></canvas>打字加速区</h2><span class="count" id="counter"></span></div><div class="typeZone" id="zone"><input id="typing" class="tinyInput" aria-label="输入目标字母" autocapitalize="off" autocomplete="off" spellcheck="false"><div class="letters" id="letters"></div><p class="hint" id="hint"></p></div><div class="actions"><button class="play" id="play">▶ 开始比赛</button><button class="secondary" id="reset">↻ 重置</button><button class="secondary" id="next" hidden>下一关</button><span class="shortcut">空格键 开始 / 暂停</span></div></div></section>
 <aside class="stack"><div class="box"><h2 class="sideHead"><canvas data-icon="gauge" class="sprite" width="23" height="23"></canvas>赛车仪表盘</h2><div class="metrics" id="metrics"></div></div><div class="box"><h2 class="sideHead"><canvas data-icon="sliders" class="sprite" width="23" height="23"></canvas>难度选择</h2><div class="levels" id="levels"></div><div class="stages" id="stages" aria-label="关卡选择"></div><p class="brief" id="brief"></p></div><div class="box"><h2 class="sideHead">车库</h2><div class="garage"><label>地图<select id="map"></select></label><label>赛车<select id="vehicle"></select></label></div></div></aside></div></main>
 <footer><canvas data-icon="car" class="sprite" width="24" height="19"></canvas>BLOCK RACER · 方块飞车</footer>
-<dialog class="modal" id="modal"><h2 id="dialogTitle"></h2><p id="dialogBody"></p><button id="closeModal">知道了</button></dialog>
+<dialog class="modal" id="modal" aria-labelledby="dialogTitle">
+  <div class="podium" id="podium" role="img">
+    <span class="award"></span><span class="award"></span><span class="award"></span>
+  </div>
+  <h2 id="dialogTitle"></h2><p id="dialogBody"></p><button id="closeModal">知道了</button>
+</dialog>
 <script>
 const $=id=>document.getElementById(id);
 const icons={
@@ -292,7 +336,17 @@ stats()
 }
 function pause(){if(state==='running'){elapsed=spent();state='paused';stopMusic();render()}}
 function play(){if(state==='running'){pause();return}if(state==='finished')reset();state='running';since=now();startMusic();render();$('typing').focus({preventScroll:true})}
-function modal(title,body,close){$('dialogTitle').textContent=title;$('dialogBody').textContent=body;$('closeModal').textContent=close;$('modal').showModal()}
+function modal(title,body,close,stars=0){
+  $('modal').classList.toggle('finish',stars>0);
+  if(stars){
+    $('podium').setAttribute('aria-label','本关获得 '+stars+' 星，满分 3 星');
+    document.querySelectorAll('.award').forEach((star,i)=>star.classList.toggle('earned',i<stars));
+  }
+  $('dialogTitle').textContent=title;
+  $('dialogBody').textContent=body;
+  $('closeModal').textContent=close;
+  $('modal').showModal();
+}
 function finish(){
   elapsed=spent();
   state='finished';
@@ -309,10 +363,10 @@ function finish(){
   render();
   const result=course().rival?(onTime?'计分成绩领先对手':'对手先冲线'):'完成计时赛';
   const boost=nitro?'，氮气抵扣 '+nitro/1000+' 秒':'';
-  modal('冲线成功 · '+'★'.repeat(stars)+'☆'.repeat(3-stars),
+  modal('冲线成功！',
     maps[mapIndex].name+' · '+course().name+'。'+result+'，用时 '+$('time').textContent+
     '，打字准确率 '+$('accuracy').textContent+'%，评分准确率 '+Math.round(accuracy)+'%'+boost+
-    '。三星目标为评分准确率至少 95%，计分用时不超过 '+(rivalTime()/1000).toFixed(1)+' 秒。','查看赛道');
+    '。三星目标为评分准确率至少 95%，计分用时不超过 '+(rivalTime()/1000).toFixed(1)+' 秒。','查看赛道',stars);
 }
 function typeChar(c){
   if(state!=='running')return;
